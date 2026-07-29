@@ -1,29 +1,29 @@
-import { useState, useEffect, useRef } from "react";
-import { ChevronDown } from "lucide-react";
+import { useState, useEffect, useRef, type ReactNode } from "react";
+import { ChevronDown, X } from "lucide-react";
 import { ImageWithFallback } from "./components/figma/ImageWithFallback";
-import imgTeaserMicelio from "../imports/teaser_micelio_.jpg";
-import imgCartazFestival from "../imports/cartazfestival.jpg";
-import imgLogoBranco from "../imports/labirintus_logo_branco.png";
-import imgLogoPreto from "../imports/labirintus_logo_preto.png";
-import imgCnpq from "../imports/cnpq_.png";
-import imgLogoCcm from "../imports/logo_ccm.png";
-import imgMicelioSinopse from "../imports/micelio_sinopse.jpg";
-import imgEvt1 from "../imports/conjugando1.jpg";
-import imgEvt2 from "../imports/conjugando2.jpg";
-import imgEvt3 from "../imports/conjugando3.jpg";
-import imgEvt4 from "../imports/conjugando4.jpg";
-import imgEvt5 from "../imports/conjugando5.jpg";
-import imgEvt6 from "../imports/conjugando6.jpg";
-import imgEvt7 from "../imports/conjugando7.jpg";
-import imgEvt8 from "../imports/conjugando8.jpg";
-import imgEvt9 from "../imports/conjugando9.jpg";
-import imgLivro1 from "../imports/livroCCM7.jpg";
-import imgLivro2 from "../imports/livroCCM6.jpg";
-import imgLivro3 from "../imports/livroCCM5.jpg";
-import imgLivro4 from "../imports/livroccm4.jpg";
-import imgLivro5 from "../imports/livro_CCM3.jpg";
-import imgLivro6 from "../imports/livroCCM2.jpg";
-import imgLivro7 from "../imports/livroCCM.jpg";
+import imgTeaserMicelio from "../imports/teaser_micelio_.webp";
+import imgCartazFestival from "../imports/cartazfestival.webp";
+import imgLogoBranco from "../imports/labirintus_logo_branco.webp";
+import imgLogoPreto from "../imports/labirintus_logo_preto.webp";
+import imgCnpq from "../imports/cnpq_.webp";
+import imgLogoCcm from "../imports/logo_ccm.webp";
+import imgMicelioSinopse from "../imports/micelio_sinopse.webp";
+import imgEvt1 from "../imports/conjugando1.webp";
+import imgEvt2 from "../imports/conjugando2.webp";
+import imgEvt3 from "../imports/conjugando3.webp";
+import imgEvt4 from "../imports/conjugando4.webp";
+import imgEvt5 from "../imports/conjugando5.webp";
+import imgEvt6 from "../imports/conjugando6.webp";
+import imgEvt7 from "../imports/conjugando7.webp";
+import imgEvt8 from "../imports/conjugando8.webp";
+import imgEvt9 from "../imports/conjugando9.webp";
+import imgLivro1 from "../imports/livroCCM7.webp";
+import imgLivro2 from "../imports/livroCCM6.webp";
+import imgLivro3 from "../imports/livroCCM5.webp";
+import imgLivro4 from "../imports/livroccm4.webp";
+import imgLivro5 from "../imports/livro_CCM3.webp";
+import imgLivro6 from "../imports/livroCCM2.webp";
+import imgLivro7 from "../imports/livroCCM.webp";
 
 const SLIDE_LABELS = [
   "Início",
@@ -112,10 +112,123 @@ const manifestoParagraphs = [
   { text: "Labirintus é travessia.", variant: "headline-italic" },
 ];
 
+const BioLink = ({
+  href,
+  children,
+}: {
+  href: string;
+  children: ReactNode;
+}) => (
+  <a
+    href={href}
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-accent underline underline-offset-[3px] decoration-accent/40 hover:decoration-accent hover:text-foreground transition-colors"
+    onClick={(e) => e.stopPropagation()}
+  >
+    {children}
+  </a>
+);
+
+const BIOS = {
+  felipe: {
+    name: "Felipe Raizer",
+    content: (
+      <>
+        Felipe Raizer consolidou-se como artista visual, pesquisador e educador,
+        com doutorado em andamento em Comunicação e Semiótica (PUC-SP), onde
+        integra grupos de pesquisa desenvolvendo investigações sobre as
+        dinâmicas das transformações urbanas, o abandono nas cidades e
+        processos artístico-comunicacionais pautados por um pensamento
+        ecológico e voltados para criações sensíveis e críticas para crises da
+        urgência climática. Em sua trajetória artística, realizou exposições
+        individuais em Portugal e participou de mais de 25 mostras coletivas em
+        instituições e galerias no Brasil e na Europa. Ao longo de sua carreira,
+        foi contemplado com importantes bolsas e premiações, como o Prêmio
+        Funarte Artes Visuais (2011), a bolsa CAPES de mestrado (2011), a bolsa
+        Erasmus+ pela Universidade de Lisboa, com sua realização em Palma de
+        Mallorca na Espanha (2019), e recentemente, a bolsa de doutorado do
+        CNPq (2024-2028).
+        <span className="block mt-4">
+          Site:{" "}
+          <BioLink href="https://feliperaizer.art">feliperaizer.art</BioLink>
+        </span>
+      </>
+    ),
+  },
+  juliana: {
+    name: "Juliana Amorim",
+    content: (
+      <>
+        Juliana Amorim acumula mais de 35 projetos audiovisuais e de
+        videomapping realizados no Brasil e na Europa, entre eles a produção de
+        conteúdo e projeção da{" "}
+        <BioLink href="https://www.youtube.com/watch?v=N_qXm9HY9Ro">
+          Cerimônia de Abertura dos Jogos Olímpicos Rio 2016
+        </BioLink>{" "}
+        (Rio de Janeiro, 2016);{" "}
+        <BioLink href="https://www.youtube.com/watch?v=yjpFPaGpwiU">
+          &quot;Pedra das Culturas&quot;
+        </BioLink>
+        , com Fernando Salis e patrocínio Santander (Rio de Janeiro, 2014);
+        projeção de abertura dos Jogos Mundiais Militares (Rio de Janeiro,
+        2011); a projeção no{" "}
+        <BioLink href="https://youtu.be/2STmHsZiUr4?si=cGpFwlSbTe5-yl1h">
+          Cristo Redentor
+        </BioLink>
+        , premiada em Cannes Lions e Clio Awards (Rio de Janeiro, 2010); a
+        coordenação de produção na Batuque Filmes (Luanda, Angola, 2015), com
+        trabalhos publicitários e a pré-produção de um documentário para o
+        Banco Mundial; a coordenação de produção audiovisual do Style Out Loud
+        (Lisboa, Portugal, 2018); e Mythologica, na Galeria Mutuo (Barcelona,
+        2018). Mais recentemente, ampliou sua atuação para design e tecnologia,
+        criando e gestionando produtos digitais.
+      </>
+    ),
+  },
+};
+
+type BioKey = keyof typeof BIOS;
+
 export default function App() {
   const [activeSlide, setActiveSlide] = useState(0);
   const [hoveredDot, setHoveredDot] = useState<number | null>(null);
+  const [openBio, setOpenBio] = useState<BioKey | null>(null);
   const containerRef = useRef<HTMLDivElement>(null);
+  const bioCloseTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const openPersonBio = (key: BioKey) => {
+    if (bioCloseTimer.current) {
+      clearTimeout(bioCloseTimer.current);
+      bioCloseTimer.current = null;
+    }
+    setOpenBio(key);
+  };
+
+  const scheduleCloseBio = () => {
+    if (bioCloseTimer.current) clearTimeout(bioCloseTimer.current);
+    bioCloseTimer.current = setTimeout(() => setOpenBio(null), 120);
+  };
+
+  useEffect(() => {
+    return () => {
+      if (bioCloseTimer.current) clearTimeout(bioCloseTimer.current);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!openBio) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpenBio(null);
+    };
+    document.addEventListener("keydown", onKeyDown);
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.removeEventListener("keydown", onKeyDown);
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [openBio]);
 
   useEffect(() => {
     const container = containerRef.current;
@@ -124,10 +237,11 @@ export default function App() {
       const h = container.clientHeight;
       const idx = Math.round(container.scrollTop / h);
       setActiveSlide(Math.min(idx, SLIDE_LABELS.length - 1));
+      if (openBio) setOpenBio(null);
     };
     container.addEventListener("scroll", handleScroll, { passive: true });
     return () => container.removeEventListener("scroll", handleScroll);
-  }, []);
+  }, [openBio]);
 
   const scrollToSlide = (i: number) => {
     const container = containerRef.current;
@@ -135,8 +249,90 @@ export default function App() {
     container.scrollTo({ top: i * container.clientHeight, behavior: "smooth" });
   };
 
+  const PersonName = ({
+    person,
+    children,
+  }: {
+    person: BioKey;
+    children: ReactNode;
+  }) => (
+    <button
+      type="button"
+      onMouseEnter={() => openPersonBio(person)}
+      onMouseLeave={scheduleCloseBio}
+      onClick={(e) => {
+        e.preventDefault();
+        setOpenBio((prev) => (prev === person ? null : person));
+      }}
+      className="inline font-medium text-foreground underline decoration-foreground/30 underline-offset-[5px] hover:decoration-accent hover:text-accent transition-colors duration-300 cursor-pointer"
+      style={{ fontFamily: "'DM Sans', sans-serif" }}
+      aria-expanded={openBio === person}
+      aria-haspopup="dialog"
+      aria-controls="bio-dialog"
+    >
+      {children}
+    </button>
+  );
+
   return (
     <div className="relative h-dvh overflow-hidden bg-background">
+      {/* Bio overlay + card */}
+      {openBio && (
+        <>
+          <div
+            className="fixed inset-0 z-[60] bg-[#1C1813]/25 backdrop-blur-[4px] transition-opacity duration-300"
+            onClick={() => setOpenBio(null)}
+            aria-hidden
+          />
+          <div
+            id="bio-dialog"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="bio-dialog-title"
+            onMouseEnter={() => openPersonBio(openBio)}
+            onMouseLeave={scheduleCloseBio}
+            className="fixed z-[70] left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[min(92vw,28rem)] max-h-[min(70dvh,32rem)] flex flex-col rounded-xl border border-foreground/10 bg-[#F7F3EA] shadow-[0_24px_80px_rgba(28,24,19,0.22)]"
+          >
+            <div className="flex items-start justify-between gap-4 px-5 pt-5 pb-3 shrink-0">
+              <div className="min-w-0 pt-0.5">
+                <p
+                  className="text-[9px] tracking-[0.35em] uppercase text-muted-foreground mb-2"
+                  style={{ fontFamily: "'DM Sans', sans-serif" }}
+                >
+                  Trajetória
+                </p>
+                <h3
+                  id="bio-dialog-title"
+                  className="text-xl text-foreground leading-snug"
+                  style={{ fontFamily: "'Playfair Display', serif" }}
+                >
+                  {BIOS[openBio].name}
+                </h3>
+              </div>
+              <button
+                type="button"
+                onClick={() => setOpenBio(null)}
+                aria-label="Fechar trajetória"
+                className="shrink-0 flex items-center justify-center w-11 h-11 -mr-1.5 -mt-1.5 rounded-full text-foreground/55 hover:text-foreground hover:bg-foreground/5 active:bg-foreground/10 transition-colors"
+              >
+                <X className="w-5 h-5" strokeWidth={1.75} />
+              </button>
+            </div>
+            <div
+              className="px-5 pb-6 overflow-y-auto overscroll-contain"
+              style={{ scrollbarWidth: "thin" }}
+            >
+              <div
+                className="text-sm text-foreground/75 leading-[1.75]"
+                style={{ fontFamily: "'DM Sans', sans-serif" }}
+              >
+                {BIOS[openBio].content}
+              </div>
+            </div>
+          </div>
+        </>
+      )}
+
       {/* Fixed header */}
       <header
         className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-8 py-5 pointer-events-none"
@@ -221,7 +417,7 @@ export default function App() {
           <div className="relative flex flex-col items-center">
             <div className="w-px h-14 bg-foreground/15 mb-10" />
             <a
-              href="https://zonasdetransicao.figma.site"
+              href="https://projetozonasdetransicao.figma.site"
               target="_blank"
               rel="noopener noreferrer"
               className="text-[10px] tracking-[0.45em] text-muted-foreground uppercase mb-10 hover:text-foreground transition-colors duration-300"
@@ -311,18 +507,18 @@ export default function App() {
                     Direção
                   </p>
                   <ul className="space-y-1.5">
-                    {[
-                      "Felipe Raizer Moreira",
-                      "Juliana do Nascimento Santos Amorim",
-                    ].map((name) => (
-                      <li
-                        key={name}
-                        className="text-sm text-foreground/75"
-                        style={{ fontFamily: "'DM Sans', sans-serif" }}
-                      >
-                        {name}
-                      </li>
-                    ))}
+                    <li
+                      className="text-sm text-foreground/75"
+                      style={{ fontFamily: "'DM Sans', sans-serif" }}
+                    >
+                      Felipe Raizer Moreira
+                    </li>
+                    <li
+                      className="text-sm text-foreground/75"
+                      style={{ fontFamily: "'DM Sans', sans-serif" }}
+                    >
+                      Juliana do Nascimento Santos Amorim
+                    </li>
                   </ul>
                 </div>
                 <div>
@@ -339,32 +535,55 @@ export default function App() {
                     2015
                   </p>
                 </div>
+                <a
+                  href="https://amaisr.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="self-start flex items-center gap-2 text-[11px] tracking-[0.2em] uppercase text-accent hover:text-foreground transition-colors duration-300 group"
+                  style={{ fontFamily: "'DM Sans', sans-serif" }}
+                >
+                  <span className="border-b border-accent/40 group-hover:border-foreground/40 pb-px transition-colors duration-300">
+                    amaisr.com
+                  </span>
+                  <span className="group-hover:translate-x-1 transition-transform duration-300">
+                    →
+                  </span>
+                </a>
               </div>
-              {/* Right */}
+              {/* Right — story + missão only (no Direção/Desde) */}
               <div className="flex flex-col gap-6">
                 <p
                   className="text-base text-foreground/80 leading-[1.75]"
                   style={{ fontFamily: "'DM Sans', sans-serif" }}
                 >
-                  A A+R Produções Culturais Ltda atua desde 2015 na criação,
-                  organização e realização de feiras, congressos, exposições,
-                  festas e projetos culturais, com presença também nas áreas de
-                  formação profissional, ensino, produção audiovisual e produção
-                  cinematográfica. A empresa é conduzida por Felipe Raizer
-                  Moreira e Juliana do Nascimento Santos Amorim, reunindo
-                  experiência em gestão cultural, processos formativos e
-                  desenvolvimento de projetos criativos e institucionais.
+                  A A+R Produções Culturais nasceu em 2015, da parceria entre
+                  Felipe Raizer e Juliana Amorim. Como empresa, a A+R teve seu
+                  primeiro grande projeto na produção de vídeo, projeção e
+                  conteúdo para a cerimônia de abertura dos Jogos Olímpicos Rio
+                  2016.
                 </p>
                 <p
                   className="text-base text-foreground/80 leading-[1.75]"
                   style={{ fontFamily: "'DM Sans', sans-serif" }}
                 >
-                  Ao longo de sua trajetória, a empresa consolidou um portfólio
-                  que articula cultura, educação e audiovisual, com participação
-                  em projetos de grande relevância, incluindo trabalhos como
-                  coordenação da Batuque Filmes em Luanda, Angola, produção de
-                  videomapping nas Olimpíadas do Rio de Janeiro 2016, trabalhos
-                  publicitários e um documentário para o Banco Mundial.
+                  Pouco depois, a parceria entrou em um período de pausa,
+                  motivado pela mudança de Felipe Raizer para Portugal e de
+                  Juliana Amorim para a Espanha — cada um seguindo,
+                  individualmente, trajetórias sólidas nas áreas de produção
+                  cultural, audiovisual e educação.
+                </p>
+                <p
+                  className="text-base text-foreground/80 leading-[1.75]"
+                  style={{ fontFamily: "'DM Sans', sans-serif" }}
+                >
+                  Atualmente, a parceria A+R atua na criação, organização e
+                  realização de projetos culturais, exposições, formações
+                  profissionais e produções audiovisuais, além de criações
+                  interativas sob medida, reunindo, em um mesmo projeto, a
+                  experiência acumulada por{" "}
+                  <PersonName person="felipe">Felipe Raizer</PersonName> e{" "}
+                  <PersonName person="juliana">Juliana Amorim</PersonName> ao
+                  longo de mais de 15 anos.
                 </p>
                 <blockquote className="border-l-2 border-foreground/15 pl-5 py-1">
                   <p
@@ -385,7 +604,7 @@ export default function App() {
                   </p>
                 </blockquote>
                 <a
-                  href="https://zonasdetransicao.figma.site"
+                  href="https://projetozonasdetransicao.figma.site"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="self-start flex items-center gap-2 text-[11px] tracking-[0.2em] uppercase text-accent hover:text-foreground transition-colors duration-300 group"
@@ -394,7 +613,9 @@ export default function App() {
                   <span className="border-b border-accent/40 group-hover:border-foreground/40 pb-px transition-colors duration-300">
                     Projeto Zonas de Transição
                   </span>
-                  <span className="group-hover:translate-x-1 transition-transform duration-300">→</span>
+                  <span className="group-hover:translate-x-1 transition-transform duration-300">
+                    →
+                  </span>
                 </a>
               </div>
             </div>
@@ -428,8 +649,8 @@ export default function App() {
                     src={imgLogoPreto}
                     alt="Grupo Labirintus"
                     className="w-28 h-28 object-contain mb-6"
-                    decoding="async"
-                    loading="lazy"
+                    width={112}
+                    height={112}
                   />
                   <h2
                     className="text-[clamp(2rem,5vw,3.5rem)] font-normal text-foreground leading-tight"
@@ -621,8 +842,8 @@ export default function App() {
               src={imgTeaserMicelio}
               alt="Micélio — video arte do Grupo Labirintus"
               className="w-full h-full object-cover opacity-45"
-              decoding="async"
-              loading="lazy"
+              width={1600}
+              height={900}
             />
             <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/50 to-black/20" />
           </div>
@@ -682,8 +903,8 @@ export default function App() {
                   src={imgLogoBranco}
                   alt="Labirintus"
                   className="w-9 h-9 object-contain opacity-80"
-                  decoding="async"
-                  loading="lazy"
+                  width={36}
+                  height={36}
                 />
                 <span
                   className="text-[10px] text-white/45 tracking-[0.3em] uppercase"
@@ -703,8 +924,8 @@ export default function App() {
                   src={imgCartazFestival}
                   alt="FILE 2026 — Electronic Language International Festival"
                   className="relative w-72 object-contain rounded-lg shadow-[0_30px_100px_rgba(0,0,0,0.8)]"
-                  decoding="async"
-                  loading="lazy"
+                  width={288}
+                  height={470}
                 />
               </div>
             </div>
@@ -719,8 +940,8 @@ export default function App() {
               src={imgMicelioSinopse}
               alt="Micélio — filamentos neon"
               className="w-full h-full object-cover opacity-35"
-              decoding="async"
-              loading="lazy"
+              width={1600}
+              height={900}
             />
             <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/40 to-black/70" />
           </div>
@@ -838,16 +1059,16 @@ export default function App() {
                   src={imgCnpq}
                   alt="CNPq"
                   className="h-8 object-contain opacity-80"
-                  decoding="async"
-                  loading="lazy"
+                  width={160}
+                  height={32}
                 />
                 <div className="w-px h-8 bg-foreground/10" />
                 <ImageWithFallback
                   src={imgLogoCcm}
                   alt="CCM PUC-SP"
                   className="h-8 object-contain opacity-80"
-                  decoding="async"
-                  loading="lazy"
+                  width={40}
+                  height={32}
                 />
               </div>
             </div>
@@ -929,8 +1150,8 @@ export default function App() {
                           src={book.img}
                           alt={book.title}
                           className="w-full h-auto object-contain transition-transform duration-400 group-hover:scale-105"
-                          decoding="async"
-                          loading="lazy"
+                          width={240}
+                          height={336}
                         />
                       </div>
                       <p
@@ -1003,8 +1224,8 @@ export default function App() {
                       src={photo.img}
                       alt={photo.label}
                       className="w-full h-auto object-cover transition-transform duration-500 group-hover:scale-105"
-                      decoding="async"
-                      loading="lazy"
+                      width={400}
+                      height={400}
                     />
                     {/* Label on hover */}
                     <div className="absolute inset-0 bg-foreground/0 group-hover:bg-foreground/50 transition-colors duration-300 flex items-end">

@@ -1,6 +1,9 @@
 import { useState, useEffect, useRef, type ReactNode } from "react";
 import { ChevronDown, X } from "lucide-react";
 import { ImageWithFallback } from "./components/figma/ImageWithFallback";
+import { LanguageSwitcher } from "./components/LanguageSwitcher";
+import { useLanguage } from "../i18n/LanguageContext";
+import type { BioPart } from "../i18n/translations";
 import imgTeaserMicelio from "../imports/teaser_micelio_.webp";
 import imgCartazFestival from "../imports/cartazfestival.webp";
 import imgLogoBranco from "../imports/labirintus_logo_branco.webp";
@@ -25,91 +28,26 @@ import imgLivro5 from "../imports/livro_CCM3.webp";
 import imgLivro6 from "../imports/livroCCM2.webp";
 import imgLivro7 from "../imports/livroCCM.webp";
 
-const SLIDE_LABELS = [
-  "Início",
-  "A+R Produções",
-  "Grupo Labirintus",
-  "Manifesto",
-  "FILE 2026 · Micélio",
-  "Micélio · Sinopse",
-  "InterLab21CCM",
-  "Eventos",
+const eventImages = [
+  imgEvt1,
+  imgEvt2,
+  imgEvt3,
+  imgEvt4,
+  imgEvt5,
+  imgEvt6,
+  imgEvt7,
+  imgEvt8,
+  imgEvt9,
 ];
 
-const eventPhotos = [
-  { img: imgEvt1, label: "Conjugando Saberes — Alexandre Heberte — 2026" },
-  { img: imgEvt2, label: "Conjugando Saberes — Kleiton Bassi — 2026" },
-  { img: imgEvt3, label: "Novas Materialidades na Cadeia Produtiva da Arte — 2026" },
-  { img: imgEvt4, label: "VI Encontro de Pesquisa CCM_InterLab21 — 2021" },
-  { img: imgEvt5, label: "Encontro de Pesquisa CCM-InterLab21 — Narrativas Políticas — 2023" },
-  { img: imgEvt6, label: "Compós 2021 — 30º Encontro Anual — PUC-SP" },
-  { img: imgEvt7, label: "Aula Magna — Ryuta Imafuku — 2020" },
-  { img: imgEvt8, label: "Aula Magna — Valentina Bulo — 2020" },
-  { img: imgEvt9, label: "CreativeTime Summit 2018 — Sobre Arquipélagos e Outros Imaginários" },
-];
-
-const books = [
-  { img: imgLivro7, title: "Processos do Imaginário" },
-  { img: imgLivro6, title: "O Labirinto da Hipermídia" },
-  { img: imgLivro5, title: "O chip e o caleidoscópio" },
-  { img: imgLivro4, title: "Derivas: cartografias do ciberespaço" },
-  { img: imgLivro3, title: "Cibercultura 2.0" },
-  { img: imgLivro2, title: "A Estética do Labirinto" },
-  { img: imgLivro1, title: "InterLab: Labirintos do Pensamento Contemporâneo" },
-];
-
-const manifestoParagraphs = [
-  { text: "Somos o Grupo Labirintus.", variant: "headline" },
-  { text: "Labirintus é travessia.", variant: "headline-italic" },
-  { text: "É processo, inquietude e reencantamento do existir.", variant: "lyric" },
-  {
-    text: "É o desejo de escavar sentidos, de abrir brechas no cimento duro da indiferença.",
-    variant: "body",
-  },
-  {
-    text: "Caminhamos por entre as camadas do cotidiano, onde o ambiente grita por entre abandonos, sobras, ruinas e silêncios. Vamos em busca de derivas, valorizamos os imprevistos, os movimentos e a reinvenção.",
-    variant: "body",
-  },
-  {
-    text: "Nossa luta é inspirada nos direitos e na diminuição das desigualdades.",
-    variant: "lyric",
-  },
-  {
-    text: "Não buscamos saídas fáceis, nem respostas prontas. Nossa tapeçaria é herdeira de Ariadne e, com ela, buscamos compreender e construir sentidos plurais.",
-    variant: "body",
-  },
-  {
-    text: "Nosso interesse é promover diálogos, criar situações de encontros. Em nossos projetos, visamos a justiça social, a luta pelos direitos, o enfrentamento da crise climática a educação e a saúde para todos. Procuramos abrir espaços para a escuta dos invisibilizados, para as histórias de vida e as poéticas da ocupação. Para isso, mapeamos desejos, espaços, temporalidades e geologias.",
-    variant: "body",
-  },
-  {
-    text: "Nossas práticas conjugam desenhos, escritas, fotografias, documentos e audiovisuais, instalações, esculturas, jogos, colagens, assemblages, remixagens e arte generativa.",
-    variant: "body",
-  },
-  {
-    text: "Vasculhamos dobras do descaso, corredores cegos onde a vida foi esquecida.",
-    variant: "lyric",
-  },
-  {
-    text: "Nosso caminhar desvela territórios de abandonos — não como fim, mas como ponto de partida de diálogos e mudanças.",
-    variant: "body",
-  },
-  {
-    text: "Nossas poéticas são construídas em camadas estéticas, éticas e políticas e nossos movimentos buscam o descortinar de dimensões invisibilizadas.",
-    variant: "body",
-  },
-  { text: "Acreditamos na estética como potência crítica.", variant: "lyric" },
-  { text: "Na arte como possibilidade de desorientação produtiva.", variant: "lyric" },
-  {
-    text: "Na sensibilidade como gesto político. E na educação como um caminho a ser vivido coletivamente.",
-    variant: "lyric",
-  },
-  {
-    text: "Nossa força reside na esperança de transformar, de transmutar e de encontrar o que vibra esquecido, abandonado.",
-    variant: "body",
-  },
-  { text: "Somos o Grupo Labirintus.", variant: "headline" },
-  { text: "Labirintus é travessia.", variant: "headline-italic" },
+const bookImages = [
+  imgLivro7,
+  imgLivro6,
+  imgLivro5,
+  imgLivro4,
+  imgLivro3,
+  imgLivro2,
+  imgLivro1,
 ];
 
 const BioLink = ({
@@ -130,72 +68,42 @@ const BioLink = ({
   </a>
 );
 
+function BioContent({ parts }: { parts: BioPart[] }) {
+  return (
+    <>
+      {parts.map((part, index) => {
+        if (part.type === "break") {
+          return <span key={index} className="block mt-4" />;
+        }
+        if (part.type === "link") {
+          return (
+            <BioLink key={index} href={part.href}>
+              {part.label}
+            </BioLink>
+          );
+        }
+        return <span key={index}>{part.value}</span>;
+      })}
+    </>
+  );
+}
+
 const BIOS = {
-  felipe: {
-    name: "Felipe Raizer",
-    content: (
-      <>
-        Felipe Raizer consolidou-se como artista visual, pesquisador e educador,
-        com doutorado em andamento em Comunicação e Semiótica (PUC-SP), onde
-        integra grupos de pesquisa desenvolvendo investigações sobre as
-        dinâmicas das transformações urbanas, o abandono nas cidades e
-        processos artístico-comunicacionais pautados por um pensamento
-        ecológico e voltados para criações sensíveis e críticas para crises da
-        urgência climática. Em sua trajetória artística, realizou exposições
-        individuais em Portugal e participou de mais de 25 mostras coletivas em
-        instituições e galerias no Brasil e na Europa. Ao longo de sua carreira,
-        foi contemplado com importantes bolsas e premiações, como o Prêmio
-        Funarte Artes Visuais (2011), a bolsa CAPES de mestrado (2011), a bolsa
-        Erasmus+ pela Universidade de Lisboa, com sua realização em Palma de
-        Mallorca na Espanha (2019), e recentemente, a bolsa de doutorado do
-        CNPq (2024-2028).
-        <span className="block mt-4">
-          Site:{" "}
-          <BioLink href="https://feliperaizer.art">feliperaizer.art</BioLink>
-        </span>
-      </>
-    ),
-  },
-  juliana: {
-    name: "Juliana Amorim",
-    content: (
-      <>
-        Juliana Amorim acumula mais de 35 projetos audiovisuais e de
-        videomapping realizados no Brasil e na Europa, entre eles a produção de
-        conteúdo e projeção da{" "}
-        <BioLink href="https://www.youtube.com/watch?v=N_qXm9HY9Ro">
-          Cerimônia de Abertura dos Jogos Olímpicos Rio 2016
-        </BioLink>{" "}
-        (Rio de Janeiro, 2016);{" "}
-        <BioLink href="https://www.youtube.com/watch?v=yjpFPaGpwiU">
-          &quot;Pedra das Culturas&quot;
-        </BioLink>
-        , com Fernando Salis e patrocínio Santander (Rio de Janeiro, 2014);
-        projeção de abertura dos Jogos Mundiais Militares (Rio de Janeiro,
-        2011); a projeção no{" "}
-        <BioLink href="https://youtu.be/2STmHsZiUr4?si=cGpFwlSbTe5-yl1h">
-          Cristo Redentor
-        </BioLink>
-        , premiada em Cannes Lions e Clio Awards (Rio de Janeiro, 2010); a
-        coordenação de produção na Batuque Filmes (Luanda, Angola, 2015), com
-        trabalhos publicitários e a pré-produção de um documentário para o
-        Banco Mundial; a coordenação de produção audiovisual do Style Out Loud
-        (Lisboa, Portugal, 2018); e Mythologica, na Galeria Mutuo (Barcelona,
-        2018). Mais recentemente, ampliou sua atuação para design e tecnologia,
-        criando e gestionando produtos digitais.
-      </>
-    ),
-  },
-};
+  felipe: { name: "Felipe Raizer" },
+  juliana: { name: "Juliana Amorim" },
+} as const;
 
 type BioKey = keyof typeof BIOS;
 
 export default function App() {
+  const { t } = useLanguage();
   const [activeSlide, setActiveSlide] = useState(0);
   const [hoveredDot, setHoveredDot] = useState<number | null>(null);
   const [openBio, setOpenBio] = useState<BioKey | null>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   const bioCloseTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const slideCount = t.nav.slides.length;
+  const isDarkSlide = activeSlide === 4 || activeSlide === 5;
 
   const openPersonBio = (key: BioKey) => {
     if (bioCloseTimer.current) {
@@ -236,12 +144,12 @@ export default function App() {
     const handleScroll = () => {
       const h = container.clientHeight;
       const idx = Math.round(container.scrollTop / h);
-      setActiveSlide(Math.min(idx, SLIDE_LABELS.length - 1));
+      setActiveSlide(Math.min(idx, slideCount - 1));
       if (openBio) setOpenBio(null);
     };
     container.addEventListener("scroll", handleScroll, { passive: true });
     return () => container.removeEventListener("scroll", handleScroll);
-  }, [openBio]);
+  }, [openBio, slideCount]);
 
   const scrollToSlide = (i: number) => {
     const container = containerRef.current;
@@ -299,7 +207,7 @@ export default function App() {
                   className="text-[9px] tracking-[0.35em] uppercase text-muted-foreground mb-2"
                   style={{ fontFamily: "'DM Sans', sans-serif" }}
                 >
-                  Trajetória
+                  {t.bio.eyebrow}
                 </p>
                 <h3
                   id="bio-dialog-title"
@@ -312,7 +220,7 @@ export default function App() {
               <button
                 type="button"
                 onClick={() => setOpenBio(null)}
-                aria-label="Fechar trajetória"
+                aria-label={t.bio.close}
                 className="shrink-0 flex items-center justify-center w-11 h-11 -mr-1.5 -mt-1.5 rounded-full text-foreground/55 hover:text-foreground hover:bg-foreground/5 active:bg-foreground/10 transition-colors"
               >
                 <X className="w-5 h-5" strokeWidth={1.75} />
@@ -326,7 +234,7 @@ export default function App() {
                 className="text-sm text-foreground/75 leading-[1.75]"
                 style={{ fontFamily: "'DM Sans', sans-serif" }}
               >
-                {BIOS[openBio].content}
+                <BioContent parts={t.bio[openBio]} />
               </div>
             </div>
           </div>
@@ -335,32 +243,34 @@ export default function App() {
 
       {/* Fixed header */}
       <header
-        className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-8 py-5 pointer-events-none"
+        className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between gap-3 px-5 py-4 sm:px-8 sm:py-5 pointer-events-none"
         style={{ mixBlendMode: "normal" }}
       >
         <span
-          className={`text-[10px] tracking-[0.32em] uppercase transition-colors duration-500 ${
-            activeSlide === 4
-              ? "text-white/50"
-              : "text-muted-foreground"
+          className={`min-w-0 truncate text-[9px] tracking-[0.18em] uppercase transition-colors duration-500 sm:text-[10px] sm:tracking-[0.32em] ${
+            isDarkSlide ? "text-white/50" : "text-muted-foreground"
           }`}
           style={{ fontFamily: "'DM Sans', sans-serif" }}
         >
-          Portfolios &amp; Missões
+          {t.header.siteName}
         </span>
-        <span
-          className={`text-[10px] tracking-[0.25em] uppercase transition-colors duration-500 ${
-            activeSlide === 4 ? "text-white/40" : "text-muted-foreground"
-          }`}
-          style={{ fontFamily: "'DM Sans', sans-serif" }}
-        >
-          {String(activeSlide + 1).padStart(2, "0")} / {String(SLIDE_LABELS.length).padStart(2, "0")}
-        </span>
+        <div className="flex shrink-0 items-center gap-3 sm:gap-5">
+          <LanguageSwitcher inverted={isDarkSlide} />
+          <span
+            className={`whitespace-nowrap text-[10px] tracking-[0.25em] uppercase transition-colors duration-500 ${
+              isDarkSlide ? "text-white/40" : "text-muted-foreground"
+            }`}
+            style={{ fontFamily: "'DM Sans', sans-serif" }}
+          >
+            {String(activeSlide + 1).padStart(2, "0")} /{" "}
+            {String(slideCount).padStart(2, "0")}
+          </span>
+        </div>
       </header>
 
       {/* Dot navigation */}
       <nav className="fixed right-5 top-1/2 -translate-y-1/2 z-50 flex flex-col gap-4 items-end">
-        {SLIDE_LABELS.map((label, i) => (
+        {t.nav.slides.map((label, i) => (
           <button
             key={i}
             onClick={() => scrollToSlide(i)}
@@ -371,7 +281,7 @@ export default function App() {
           >
             <span
               className={`text-[10px] tracking-[0.15em] transition-all duration-200 whitespace-nowrap ${
-                activeSlide === 4 ? "text-white/60" : "text-foreground/55"
+                isDarkSlide ? "text-white/60" : "text-foreground/55"
               } ${hoveredDot === i ? "opacity-100" : "opacity-0"}`}
               style={{ fontFamily: "'DM Sans', sans-serif" }}
             >
@@ -380,9 +290,9 @@ export default function App() {
             <span
               className={`block rounded-full transition-all duration-300 ${
                 activeSlide === i
-                  ? `w-2 h-2 ${activeSlide === 4 ? "bg-white" : "bg-foreground"}`
+                  ? `w-2 h-2 ${isDarkSlide ? "bg-white" : "bg-foreground"}`
                   : `w-1.5 h-1.5 ${
-                      activeSlide === 4
+                      isDarkSlide
                         ? "bg-white/30 group-hover:bg-white/60"
                         : "bg-foreground/25 group-hover:bg-foreground/55"
                     }`
@@ -420,22 +330,22 @@ export default function App() {
               href="https://projetozonasdetransicao.figma.site"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-[10px] tracking-[0.45em] text-muted-foreground uppercase mb-10 hover:text-foreground transition-colors duration-300"
+              className="mb-10 max-w-[13.5rem] px-2 text-center text-[10px] leading-relaxed tracking-[0.18em] text-muted-foreground uppercase hover:text-foreground transition-colors duration-300 sm:max-w-xl sm:tracking-[0.45em]"
               style={{ fontFamily: "'DM Sans', sans-serif" }}
             >
-              Realizadores Culturais do Projeto Zonas de Transição
+              {t.cover.kicker}
             </a>
             <h1
               className="text-[clamp(3rem,10vw,7rem)] font-normal text-foreground text-center leading-[1.05] mb-1"
               style={{ fontFamily: "'Playfair Display', serif" }}
             >
-              Portfolios
+              {t.cover.title}
             </h1>
             <h1
               className="text-[clamp(3rem,10vw,7rem)] font-normal text-foreground text-center leading-[1.05]"
               style={{ fontFamily: "'Playfair Display', serif" }}
             >
-              &amp; Missões
+              {t.cover.subtitle}
             </h1>
             <div className="flex items-center gap-6 mt-12 mb-14">
               <div className="w-16 h-px bg-foreground/15" />
@@ -455,7 +365,7 @@ export default function App() {
                 className="text-[10px] tracking-[0.3em] uppercase"
                 style={{ fontFamily: "'DM Sans', sans-serif" }}
               >
-                Explorar
+                {t.cover.explore}
               </span>
               <ChevronDown className="w-3.5 h-3.5 animate-bounce" />
             </button>
@@ -483,19 +393,21 @@ export default function App() {
                     className="text-[10px] tracking-[0.4em] text-muted-foreground uppercase mb-5"
                     style={{ fontFamily: "'DM Sans', sans-serif" }}
                   >
-                    01 — Realizador Cultural
+                    {t.ar.kicker}
                   </p>
                   <h2
                     className="text-[clamp(2rem,5vw,3.5rem)] font-normal text-foreground leading-tight"
                     style={{ fontFamily: "'Playfair Display', serif" }}
                   >
-                    A+R
+                    {t.ar.name}
                   </h2>
                   <h2
                     className="text-[clamp(1.2rem,3vw,2rem)] font-normal text-foreground leading-tight mt-1"
                     style={{ fontFamily: "'Playfair Display', serif" }}
                   >
-                    Produções<br />Culturais
+                    {t.ar.subtitleLine1}
+                    <br />
+                    {t.ar.subtitleLine2}
                   </h2>
                 </div>
                 <div className="w-10 h-px bg-foreground/15" />
@@ -504,21 +416,18 @@ export default function App() {
                     className="text-[9px] tracking-[0.3em] uppercase text-muted-foreground mb-3"
                     style={{ fontFamily: "'DM Sans', sans-serif" }}
                   >
-                    Direção
+                    {t.ar.direction}
                   </p>
                   <ul className="space-y-1.5">
-                    <li
-                      className="text-sm text-foreground/75"
-                      style={{ fontFamily: "'DM Sans', sans-serif" }}
-                    >
-                      Felipe Raizer Moreira
-                    </li>
-                    <li
-                      className="text-sm text-foreground/75"
-                      style={{ fontFamily: "'DM Sans', sans-serif" }}
-                    >
-                      Juliana do Nascimento Santos Amorim
-                    </li>
+                    {t.ar.directors.map((name) => (
+                      <li
+                        key={name}
+                        className="text-sm text-foreground/75"
+                        style={{ fontFamily: "'DM Sans', sans-serif" }}
+                      >
+                        {name}
+                      </li>
+                    ))}
                   </ul>
                 </div>
                 <div>
@@ -526,13 +435,13 @@ export default function App() {
                     className="text-[9px] tracking-[0.3em] uppercase text-muted-foreground mb-2"
                     style={{ fontFamily: "'DM Sans', sans-serif" }}
                   >
-                    Desde
+                    {t.ar.since}
                   </p>
                   <p
                     className="text-sm text-foreground/75"
                     style={{ fontFamily: "'DM Sans', sans-serif" }}
                   >
-                    2015
+                    {t.ar.sinceYear}
                   </p>
                 </div>
                 <a
@@ -556,51 +465,36 @@ export default function App() {
                   className="text-base text-foreground/80 leading-[1.75]"
                   style={{ fontFamily: "'DM Sans', sans-serif" }}
                 >
-                  A A+R Produções Culturais nasceu em 2015, da parceria entre
-                  Felipe Raizer e Juliana Amorim. Como empresa, a A+R teve seu
-                  primeiro grande projeto na produção de vídeo, projeção e
-                  conteúdo para a cerimônia de abertura dos Jogos Olímpicos Rio
-                  2016.
+                  {t.ar.story1}
                 </p>
                 <p
                   className="text-base text-foreground/80 leading-[1.75]"
                   style={{ fontFamily: "'DM Sans', sans-serif" }}
                 >
-                  Pouco depois, a parceria entrou em um período de pausa,
-                  motivado pela mudança de Felipe Raizer para Portugal e de
-                  Juliana Amorim para a Espanha — cada um seguindo,
-                  individualmente, trajetórias sólidas nas áreas de produção
-                  cultural, audiovisual e educação.
+                  {t.ar.story2}
                 </p>
                 <p
                   className="text-base text-foreground/80 leading-[1.75]"
                   style={{ fontFamily: "'DM Sans', sans-serif" }}
                 >
-                  Atualmente, a parceria A+R atua na criação, organização e
-                  realização de projetos culturais, exposições, formações
-                  profissionais e produções audiovisuais, além de criações
-                  interativas sob medida, reunindo, em um mesmo projeto, a
-                  experiência acumulada por{" "}
-                  <PersonName person="felipe">Felipe Raizer</PersonName> e{" "}
-                  <PersonName person="juliana">Juliana Amorim</PersonName> ao
-                  longo de mais de 15 anos.
+                  {t.ar.story3Before}
+                  <PersonName person="felipe">Felipe Raizer</PersonName>
+                  {t.ar.story3Between}
+                  <PersonName person="juliana">Juliana Amorim</PersonName>
+                  {t.ar.story3After}
                 </p>
                 <blockquote className="border-l-2 border-foreground/15 pl-5 py-1">
                   <p
                     className="text-[9px] tracking-[0.3em] uppercase text-muted-foreground mb-2"
                     style={{ fontFamily: "'DM Sans', sans-serif" }}
                   >
-                    Missão
+                    {t.ar.mission}
                   </p>
                   <p
                     className="text-base italic text-foreground/65 leading-relaxed"
                     style={{ fontFamily: "'Playfair Display', serif" }}
                   >
-                    Promover a cultura, a educação e a comunicação por meio da
-                    criação e realização de projetos, eventos e produções
-                    audiovisuais que valorizem experiências transformadoras,
-                    integrem pessoas e ampliem o alcance de iniciativas
-                    artísticas e institucionais.
+                    {t.ar.missionText}
                   </p>
                 </blockquote>
                 <a
@@ -611,7 +505,7 @@ export default function App() {
                   style={{ fontFamily: "'DM Sans', sans-serif" }}
                 >
                   <span className="border-b border-accent/40 group-hover:border-foreground/40 pb-px transition-colors duration-300">
-                    Projeto Zonas de Transição
+                    {t.ar.projectLink}
                   </span>
                   <span className="group-hover:translate-x-1 transition-transform duration-300">
                     →
@@ -643,7 +537,7 @@ export default function App() {
                     className="text-[10px] tracking-[0.4em] text-muted-foreground uppercase mb-5"
                     style={{ fontFamily: "'DM Sans', sans-serif" }}
                   >
-                    02 — Coletivo de Arte
+                    {t.labirintus.kicker}
                   </p>
                   <ImageWithFallback
                     src={imgLogoPreto}
@@ -656,7 +550,9 @@ export default function App() {
                     className="text-[clamp(2rem,5vw,3.5rem)] font-normal text-foreground leading-tight"
                     style={{ fontFamily: "'Playfair Display', serif" }}
                   >
-                    Grupo<br />Labirintus
+                    {t.labirintus.nameLine1}
+                    <br />
+                    {t.labirintus.nameLine2}
                   </h2>
                 </div>
                 <div className="w-10 h-px bg-foreground/15" />
@@ -665,19 +561,10 @@ export default function App() {
                     className="text-[9px] tracking-[0.3em] uppercase text-muted-foreground mb-3"
                     style={{ fontFamily: "'DM Sans', sans-serif" }}
                   >
-                    Integrantes Fixos
+                    {t.labirintus.membersLabel}
                   </p>
                   <ul className="space-y-1.5">
-                    {[
-                      "Lúcia Leão — líder",
-                      "Felipe Raizer",
-                      "Dânica Machado",
-                      "Juliana Amorim",
-                      "Tania Regina da Silva",
-                      "Eduardo Felipe Weinhardt Pires",
-                      "Paula Mayumi Fonseca",
-                      "Flávia de Paiva Coelho",
-                    ].map((name) => (
+                    {t.labirintus.members.map((name) => (
                       <li
                         key={name}
                         className="text-sm text-foreground/75"
@@ -695,26 +582,20 @@ export default function App() {
                   className="text-base text-foreground/80 leading-[1.75]"
                   style={{ fontFamily: "'DM Sans', sans-serif" }}
                 >
-                  O Grupo Labirintus é uma extensão do Grupo de Pesquisa Interlab21_CCM,
-                  formado por profissionais das artes, comunicação, arquitetura, filosofia
-                  e curadoria.
+                  {t.labirintus.intro}
                 </p>
                 <p
                   className="text-base text-foreground/80 leading-[1.75]"
                   style={{ fontFamily: "'DM Sans', sans-serif" }}
                 >
-                  Atua de forma colaborativa, em sintonia com princípios de escuta ativa,
-                  pesquisa-criação e engajamento territorial.
+                  {t.labirintus.practice}
                 </p>
-                <blockquote
-                  className="border-l-2 border-foreground/15 pl-5 py-1"
-                >
+                <blockquote className="border-l-2 border-foreground/15 pl-5 py-1">
                   <p
                     className="text-base italic text-foreground/65 leading-relaxed"
                     style={{ fontFamily: "'Playfair Display', serif" }}
                   >
-                    "Nossa tapeçaria é herdeira de Ariadne e, com ela, buscamos
-                    compreender e construir sentidos plurais."
+                    {t.labirintus.quote}
                   </p>
                 </blockquote>
                 <button
@@ -723,9 +604,11 @@ export default function App() {
                   style={{ fontFamily: "'DM Sans', sans-serif" }}
                 >
                   <span className="border-b border-accent/40 group-hover:border-foreground/40 pb-px transition-colors duration-300">
-                    Ler Manifesto
+                    {t.labirintus.manifestoCta}
                   </span>
-                  <span className="group-hover:translate-x-1 transition-transform duration-300">→</span>
+                  <span className="group-hover:translate-x-1 transition-transform duration-300">
+                    →
+                  </span>
                 </button>
               </div>
             </div>
@@ -748,13 +631,13 @@ export default function App() {
                   className="text-[9px] tracking-[0.45em] text-muted-foreground uppercase mb-4"
                   style={{ fontFamily: "'DM Sans', sans-serif" }}
                 >
-                  Manifesto
+                  {t.manifesto.kicker}
                 </p>
                 <div className="w-6 h-px bg-foreground/20" />
               </div>
 
               <div className="space-y-5">
-                {manifestoParagraphs.map((para, i) => {
+                {t.manifesto.paragraphs.map((para, i) => {
                   if (para.variant === "headline") {
                     return (
                       <p
@@ -805,11 +688,7 @@ export default function App() {
                   className="text-xs text-muted-foreground leading-relaxed italic"
                   style={{ fontFamily: "'DM Sans', sans-serif" }}
                 >
-                  *O Grupo Labirintus é uma extensão do Grupo de Pesquisa
-                  Interlab21_CCM, formado por profissionais das artes, comunicação,
-                  arquitetura, filosofia e curadoria. Atua de forma colaborativa,
-                  em sintonia com princípios de escuta ativa, pesquisa-criação e
-                  engajamento territorial.
+                  {t.manifesto.footnote}
                 </p>
               </div>
             </div>
@@ -828,7 +707,7 @@ export default function App() {
               className="text-[9px] tracking-[0.3em] text-muted-foreground/60 uppercase"
               style={{ fontFamily: "'DM Sans', sans-serif" }}
             >
-              Role para ler
+              {t.manifesto.scrollHint}
             </span>
             <ChevronDown className="w-3 h-3 text-muted-foreground/50 animate-bounce" />
           </div>
@@ -840,7 +719,7 @@ export default function App() {
           <div className="absolute inset-0">
             <ImageWithFallback
               src={imgTeaserMicelio}
-              alt="Micélio — video arte do Grupo Labirintus"
+              alt={t.file.teaserAlt}
               className="w-full h-full object-cover opacity-45"
               width={1600}
               height={900}
@@ -856,26 +735,28 @@ export default function App() {
                 className="text-[9px] tracking-[0.45em] text-white/50 uppercase"
                 style={{ fontFamily: "'DM Sans', sans-serif" }}
               >
-                02.2 — Seleção Internacional 2026
+                {t.file.kicker}
               </p>
               <h2
                 className="text-[clamp(3rem,8vw,5.5rem)] font-normal text-white leading-[0.95] tracking-tight"
                 style={{ fontFamily: "'Playfair Display', serif" }}
               >
-                Micélio
+                {t.file.title}
               </h2>
               <div className="w-10 h-px bg-white/25" />
               <p
                 className="text-base text-white/75 leading-[1.75] max-w-md"
                 style={{ fontFamily: "'DM Sans', sans-serif" }}
               >
-                O Grupo Labirintus foi um dos{" "}
+                {t.file.selectedBefore}
                 <strong className="text-white font-medium">
-                  4 grupos brasileiros
-                </strong>{" "}
-                selecionados na categoria{" "}
-                <strong className="text-white font-medium">LED Show</strong>{" "}
-                do FILE — Festival Internacional de Linguagem Eletrônica 2026.
+                  {t.file.selectedCount}
+                </strong>
+                {t.file.selectedMid}
+                <strong className="text-white font-medium">
+                  {t.file.selectedCategory}
+                </strong>
+                {t.file.selectedAfter}
               </p>
               <p
                 className="text-base text-white/75 leading-[1.75] max-w-md"
@@ -885,17 +766,15 @@ export default function App() {
                   className="text-white"
                   style={{ fontFamily: "'Playfair Display', serif" }}
                 >
-                  "Micélio"
-                </em>{" "}
-                será exibido na fachada do Edifício FIESP, Avenida Paulista —
-                o maior painel de LED de artes digitais da América Latina — ao
-                lado de{" "}
+                  {t.file.workTitle}
+                </em>
+                {t.file.displayBefore}
                 <strong className="text-white font-medium">
-                  18 coletivos e artistas de todo o mundo.
-                </strong>{" "}
-                As apresentações ocorrem diariamente entre{" "}
+                  {t.file.displayArtists}
+                </strong>
+                {t.file.displayMid}
                 <strong className="text-white font-medium">
-                  agosto e outubro de 2026.
+                  {t.file.displayDates}
                 </strong>
               </p>
               <div className="flex items-center gap-3 pt-1">
@@ -910,7 +789,7 @@ export default function App() {
                   className="text-[10px] text-white/45 tracking-[0.3em] uppercase"
                   style={{ fontFamily: "'DM Sans', sans-serif" }}
                 >
-                  Grupo Labirintus
+                  {t.file.groupName}
                 </span>
               </div>
             </div>
@@ -922,7 +801,7 @@ export default function App() {
                 <div className="absolute inset-0 scale-95 blur-2xl opacity-30 bg-gradient-to-b from-blue-400 via-purple-500 to-pink-500 rounded-xl" />
                 <ImageWithFallback
                   src={imgCartazFestival}
-                  alt="FILE 2026 — Electronic Language International Festival"
+                  alt={t.file.posterAlt}
                   className="relative w-72 object-contain rounded-lg shadow-[0_30px_100px_rgba(0,0,0,0.8)]"
                   width={288}
                   height={470}
@@ -938,7 +817,7 @@ export default function App() {
           <div className="absolute inset-0">
             <ImageWithFallback
               src={imgMicelioSinopse}
-              alt="Micélio — filamentos neon"
+              alt={t.synopsis.imageAlt}
               className="w-full h-full object-cover opacity-35"
               width={1600}
               height={900}
@@ -947,20 +826,23 @@ export default function App() {
           </div>
 
           {/* Content */}
-          <div className="relative z-10 max-w-3xl w-full px-8 md:px-16 overflow-y-auto max-h-[calc(100dvh-6rem)] py-4" style={{ scrollbarWidth: "none" }}>
+          <div
+            className="relative z-10 max-w-3xl w-full px-8 md:px-16 overflow-y-auto max-h-[calc(100dvh-6rem)] py-4"
+            style={{ scrollbarWidth: "none" }}
+          >
             <div className="flex flex-col gap-6">
               <div>
                 <p
                   className="text-[9px] tracking-[0.45em] text-white/40 uppercase mb-4"
                   style={{ fontFamily: "'DM Sans', sans-serif" }}
                 >
-                  02.3 — Sinopse da Obra
+                  {t.synopsis.kicker}
                 </p>
                 <h2
                   className="text-[clamp(2.2rem,6vw,4rem)] font-normal italic text-white leading-tight"
                   style={{ fontFamily: "'Playfair Display', serif" }}
                 >
-                  Micélio
+                  {t.synopsis.title}
                 </h2>
               </div>
 
@@ -970,33 +852,23 @@ export default function App() {
                 className="text-base md:text-lg text-white/80 leading-[1.85]"
                 style={{ fontFamily: "'Playfair Display', serif" }}
               >
-                Nesta obra, a cidade é o substrato em decomposição. O processo de
-                captura fotográfica atua como as{" "}
-                <em className="text-white">hifas</em> — os filamentos dos fungos —,
-                explorando as texturas urbanas para extrair dados. Essas imagens não
-                são armazenadas como arquivos estáticos, mas convertidas em um banco
-                de dados visual dinâmico, que opera como uma rede micelial digital.
+                {t.synopsis.p1Before}
+                <em className="text-white">{t.synopsis.p1Hyphae}</em>
+                {t.synopsis.p1After}
               </p>
               <p
                 className="text-base md:text-lg text-white/80 leading-[1.85]"
                 style={{ fontFamily: "'Playfair Display', serif" }}
               >
-                Assim como os fungos digerem a matéria fora de seus corpos para
-                absorvê-la,{" "}
-                <em className="text-white">Micélio</em> "digere" as imagens da cidade
-                — desconstruindo concreto, luz e asfalto — para reorganizá-las em
-                novas topografias. O referente original desaparece, dando lugar a um
-                emaranhado de linhas e fluxos que pulsam com uma inteligência
-                descentralizada.
+                {t.synopsis.p2Before}
+                <em className="text-white">{t.synopsis.p2Title}</em>
+                {t.synopsis.p2After}
               </p>
               <p
                 className="text-base md:text-lg text-white/80 leading-[1.85]"
                 style={{ fontFamily: "'Playfair Display', serif" }}
               >
-                A obra convida o espectador a visualizar uma fabulação do invisível:
-                o fluxo de informação que sustenta a vida urbana, tal qual o micélio
-                sustenta a floresta. O que era dado torna-se nutriente estético;
-                estruturas lineares tornam-se correntes de crescimento e expansão.
+                {t.synopsis.p3}
               </p>
 
               <blockquote className="border-l-2 border-white/20 pl-5 py-1 mt-2">
@@ -1004,8 +876,7 @@ export default function App() {
                   className="text-lg md:text-xl italic text-white/70 leading-relaxed"
                   style={{ fontFamily: "'Playfair Display', serif" }}
                 >
-                  "Uma celebração da interconectividade, onde a tecnologia revela a
-                  natureza simbiótica e fluida do espaço que habitamos."
+                  {t.synopsis.quote}
                 </p>
               </blockquote>
             </div>
@@ -1014,7 +885,9 @@ export default function App() {
           {/* Bottom fade */}
           <div
             className="absolute bottom-0 left-0 right-0 h-16 pointer-events-none"
-            style={{ background: "linear-gradient(to top, rgba(0,0,0,0.7), transparent)" }}
+            style={{
+              background: "linear-gradient(to top, rgba(0,0,0,0.7), transparent)",
+            }}
           />
         </section>
 
@@ -1039,19 +912,19 @@ export default function App() {
                   className="text-[9px] tracking-[0.4em] text-muted-foreground uppercase mb-4"
                   style={{ fontFamily: "'DM Sans', sans-serif" }}
                 >
-                  03 — Grupo de Pesquisa
+                  {t.interlab.kicker}
                 </p>
                 <h2
                   className="text-[clamp(2rem,5vw,3.5rem)] font-normal text-foreground leading-tight"
                   style={{ fontFamily: "'Playfair Display', serif" }}
                 >
-                  InterLab21CCM
+                  {t.interlab.name}
                 </h2>
                 <p
                   className="text-sm text-muted-foreground mt-2"
                   style={{ fontFamily: "'DM Sans', sans-serif" }}
                 >
-                  PUC-SP · Programa de Pós-Graduação em Comunicação e Semiótica
+                  {t.interlab.program}
                 </p>
               </div>
               <div className="flex items-center gap-5 pb-1">
@@ -1082,45 +955,32 @@ export default function App() {
                   className="text-base text-foreground/78 leading-[1.8]"
                   style={{ fontFamily: "'DM Sans', sans-serif" }}
                 >
-                  O Grupo InterLab21CCM, liderado pela{" "}
-                  <strong className="text-foreground font-medium">Prof. Dra. Lucia Leão</strong>,
-                  é dedicado ao desenvolvimento de investigações na interface entre
-                  comunicação, cultura, educação, política, divulgação científica,
-                  saúde e artes. Com atuação interdisciplinar e colaborativa, o grupo
-                  articula pesquisa, criação e circulação de conhecimento.
+                  {t.interlab.p1Before}
+                  <strong className="text-foreground font-medium">
+                    {t.interlab.p1Lead}
+                  </strong>
+                  {t.interlab.p1After}
                 </p>
                 <p
                   className="text-base text-foreground/78 leading-[1.8]"
                   style={{ fontFamily: "'DM Sans', sans-serif" }}
                 >
-                  Sua trajetória tem início em 1999, com o Grupo de Estudos InterLab:{" "}
+                  {t.interlab.p2Before}
                   <em style={{ fontFamily: "'Playfair Display', serif" }}>
-                    Labirintos do Pensamento Contemporâneo
+                    {t.interlab.p2Title}
                   </em>
-                  , consolidando-se com reconhecimento institucional na PUC-SP e
-                  credenciamento no CNPq.
+                  {t.interlab.p2After}
                 </p>
                 <p
                   className="text-base text-foreground/78 leading-[1.8]"
                   style={{ fontFamily: "'DM Sans', sans-serif" }}
                 >
-                  Ao longo de sua história, o grupo mantém-se como espaço de pensamento,
-                  colaboração e invenção, contribuindo de forma relevante para o campo
-                  da comunicação e da cultura.
+                  {t.interlab.p3}
                 </p>
 
                 {/* Tags */}
                 <div className="flex flex-wrap gap-2 pt-2">
-                  {[
-                    "Cibercultura",
-                    "Hipermídia",
-                    "Imaginário",
-                    "Novas Mídias",
-                    "Arte Digital",
-                    "Pesquisa-Criação",
-                    "Ecologia",
-                    "Ecosofia",
-                  ].map((tag) => (
+                  {t.interlab.tags.map((tag) => (
                     <span
                       key={tag}
                       className="text-[11px] px-3 py-1 border border-foreground/15 text-muted-foreground rounded-full"
@@ -1138,17 +998,17 @@ export default function App() {
                   className="text-[9px] tracking-[0.35em] uppercase text-muted-foreground"
                   style={{ fontFamily: "'DM Sans', sans-serif" }}
                 >
-                  Produção Editorial de Referência
+                  {t.interlab.publications}
                 </p>
 
                 {/* Book covers grid — 2 rows */}
                 <div className="grid grid-cols-4 gap-4 items-start">
-                  {books.map((book) => (
-                    <div key={book.title} className="group flex flex-col gap-2">
+                  {t.interlab.books.map((title, i) => (
+                    <div key={title} className="group flex flex-col gap-2">
                       <div className="overflow-hidden rounded shadow-md transition-shadow duration-300 group-hover:shadow-lg bg-muted">
                         <ImageWithFallback
-                          src={book.img}
-                          alt={book.title}
+                          src={bookImages[i]}
+                          alt={title}
                           className="w-full h-auto object-contain transition-transform duration-400 group-hover:scale-105"
                           width={240}
                           height={336}
@@ -1158,7 +1018,7 @@ export default function App() {
                         className="text-[10px] text-muted-foreground leading-snug line-clamp-2 italic"
                         style={{ fontFamily: "'Playfair Display', serif" }}
                       >
-                        {book.title}
+                        {title}
                       </p>
                     </div>
                   ))}
@@ -1194,20 +1054,20 @@ export default function App() {
                     className="text-[9px] tracking-[0.4em] text-muted-foreground uppercase mb-3"
                     style={{ fontFamily: "'DM Sans', sans-serif" }}
                   >
-                    03.2 — Realizações
+                    {t.events.kicker}
                   </p>
                   <h2
                     className="text-[clamp(1.8rem,4vw,3rem)] font-normal text-foreground leading-tight"
                     style={{ fontFamily: "'Playfair Display', serif" }}
                   >
-                    Encontros &amp; Eventos
+                    {t.events.title}
                   </h2>
                 </div>
                 <span
                   className="text-[10px] tracking-[0.2em] text-muted-foreground uppercase pb-1"
                   style={{ fontFamily: "'DM Sans', sans-serif" }}
                 >
-                  2013–2026
+                  {t.events.years}
                 </span>
               </div>
 
@@ -1215,14 +1075,14 @@ export default function App() {
 
               {/* Mosaic — CSS columns for organic flow */}
               <div className="columns-2 md:columns-4 gap-3">
-                {eventPhotos.map((photo) => (
+                {t.events.photos.map((label, i) => (
                   <div
-                    key={photo.label}
+                    key={label}
                     className="break-inside-avoid mb-3 overflow-hidden rounded group relative bg-muted"
                   >
                     <ImageWithFallback
-                      src={photo.img}
-                      alt={photo.label}
+                      src={eventImages[i]}
+                      alt={label}
                       className="w-full h-auto object-cover transition-transform duration-500 group-hover:scale-105"
                       width={400}
                       height={400}
@@ -1233,7 +1093,7 @@ export default function App() {
                         className="w-full px-3 py-2 text-[10px] text-white translate-y-2 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300 leading-snug"
                         style={{ fontFamily: "'DM Sans', sans-serif" }}
                       >
-                        {photo.label}
+                        {label}
                       </p>
                     </div>
                   </div>
@@ -1245,7 +1105,9 @@ export default function App() {
           {/* Bottom fade */}
           <div
             className="absolute bottom-0 left-0 right-0 h-12 pointer-events-none"
-            style={{ background: "linear-gradient(to top, var(--card), transparent)" }}
+            style={{
+              background: "linear-gradient(to top, var(--card), transparent)",
+            }}
           />
         </section>
       </div>
